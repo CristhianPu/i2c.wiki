@@ -15,9 +15,18 @@ gran ayuda cuando se van a utilizar varios microcontroladores para almacenar un 
 memoria o cuando se va a mostrar información en una sola pantalla.
 El protocolo I2C utiliza sólo dos vı́as o cables de comunicación bidireccionales, SDA y SCL.
 ![1](https://user-images.githubusercontent.com/53351036/61974486-45b16480-afac-11e9-91dc-02668eb48938.jpg)
-image::https://github.com/CristhianPu/i2c/blob/master/imagenes/I2C1.jpg
 
+### ESPECIFICACIÓN DEL MODULO
+el protocolo I2C envı́a información a través de una sola vı́a de comunicación. La información es enviada bit por
+bit de forma coordinada en forma de mensajes. Los mensajes van divididos en tramas de datos. Cada mensaje
+lleva un trama con una dirección la cuál transporta la dirección binaria del esclavo al que va dirigido el
+mensaje, y una o más tramas que llevan la información del mensaje. El mensaje contiene condiciones de inicio
 y paro, lectura y escritura de bits, y el bit ACK.
+
+![2](https://user-images.githubusercontent.com/53351036/61974822-12bba080-afad-11e9-9bf4-4212ad493c6c.jpg)
+
+### DESCRIPCIÓN DEL MODULO 
+
 Init: La vı́a SDA cambia de un nivel de voltaje
 Alto a un nivel de voltaje Bajo, antes de que el canal
 SCL cambie de Alto a nivel Bajo.
