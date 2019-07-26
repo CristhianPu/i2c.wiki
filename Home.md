@@ -15,7 +15,7 @@ gran ayuda cuando se van a utilizar varios microcontroladores para almacenar un 
 memoria o cuando se va a mostrar información en una sola pantalla.
 El protocolo I2C utiliza sólo dos vı́as o cables de comunicación bidireccionales, SDA y SCL.
 
-https://github.com/CristhianPu/i2c/blob/master/imagenes/I2C1.jpg
+image::https://github.com/CristhianPu/i2c/blob/master/imagenes/I2C1.jpg
 
 y paro, lectura y escritura de bits, y el bit ACK.
 Init: La vı́a SDA cambia de un nivel de voltaje
