@@ -25,146 +25,41 @@ y paro, lectura y escritura de bits, y el bit ACK.
 
 ![2](https://user-images.githubusercontent.com/53351036/61974822-12bba080-afad-11e9-9bf4-4212ad493c6c.jpg)
 
-### DESCRIPCIÓN DEL MODULO 
+### DIAGRAMA DE FLUJO
 
-Init: La vı́a SDA cambia de un nivel de voltaje
-Alto a un nivel de voltaje Bajo, antes de que el canal
-SCL cambie de Alto a nivel Bajo.
-Reset: La vı́a SDA ahora cambia de un nivel de voltaje
-Bajo a Alto, después de que la vı́a SCL cambia de Bajo
-a Alto.
-Addres Frame: Es una secuencia única que va de los
-7 a los 10 bits. Este sección (Frame) se envı́a a cada
-Esclavo, y va a identificar al Esclavo con el que el
-Maestro se quiere comunicar.
-Read/Write Bit A: Es un bit de información enviado
-a los Esclavos. Por medio de este bit el Maestro
-indica si le va enviar información al Esclavo (Nivel
-Bajo de voltaje = Escritura), o si el Maestro quiere
-solicitarle información al Esclavo (Nivel Alto de Voltaje
-= Lectura).
-Bit ACK : Después de cada sección (Frame) de
-información enviada en un mensaje, podemos notar que
-lleva un bit acknowledge. Esto ayuda a identificar si la
-información fue enviada correctamente.
-Pasos de ejecución del I2C
-1.- El Maestro envı́a la condición de Inicio (Start) a cada
-Esclavo que esté conectado en la vı́a SDA, cambia el
-nivel de voltaje a Bajo, y deja la vı́a SCL en estado
-Alto.
-SDA – Serial Data. Es la vı́a de comunicación entre el
-maestro y el esclavo para enviarse información.
-SCL – Serial Clock. Es la vı́a por donde viaja la señal
-de reloj.
-Cómo funciona I2C
-El protocolo I2C envı́a información a través de una sola
-vı́a de comunicación. La información es enviada bit por
-bit de forma coordinada en forma de mensajes. Los
-mensajes van divididos en tramas de datos. Cada mensaje
-lleva un trama con una dirección la cuál transporta
-la dirección binaria del esclavo al que va dirigido el
-mensaje, y una o más tramas que llevan la información
-del mensaje. El mensaje contiene condiciones de inicioUNIVERSIDAD NACIONAL DE COLOMBIA. MÓDULO NFC (I2C)
-2
-2.- El Maestro envı́a la dirección de 7 a 10 bits, a cada
-uno de los Esclavos para identificar al Esclavo con el que
-se quiere comunicar.
-6.- Para concluir la transmisión de información, el Maes-
-tro envı́a al Esclavo la condición de paro (Stop) con un
-nivel Alto en la vı́a SDA, cuando cambia el estado de
-SCL a Alto.
-3.- Cada Esclavo recibe la dirección y la compara con
-su propia dirección. Si la dirección coincide, el Esclavo
-envı́a un bit ACK, y pone la vı́a SDA en nivel Bajo
-de voltaje. Si la dirección no es la misma, entonces los
-Esclavos no hacen nada y dejan la vı́a SDA en el mismo
-nivel de voltaje Alto.
-II.
-4.- El Maestro envı́a o recibe los Frames de información.
-5.- Después de que cada Frame de información fue
-enviado, el dispositivo que recibe ( ya sea Esclavo o
-Maestro) va a enviar un bit ACK al remitente, para
-notificarle que la información se recibió exitosamente.
-N EXYS 4
-La NEXYS 4 es una tarjeta de desarrollo en la cual se
-pueden realizar una gran variedad de diseños, con la facilidad
-de poder probarlos con sus muchos dispositivos ya instalados.
-Desempeña el papel de maestro en la implementación del
-protocolo I2C, por lo cual se le asignan las salidas SDA
-y SCL a dos de sus puertos PMOD, la salida SCL co-
-rresponde al Clock de la NEXYS, el cual funciona a una
-frecuencia de 100 MHz. Por otro lado, se le asignan los
-registros sys c lk i , sys r st i , d i n, cs, addr, rd, wr, d o ut, sda, scl
-a sus interruptures y pulsadores dando la posibilidad de
-generar diversas combinaciones de datos binarios.UNIVERSIDAD NACIONAL DE COLOMBIA. MÓDULO NFC (I2C)
-III.
-NFC PN532/C1,
-La NEXYS 4 es una tarjeta de desarrollo en la cual se
-pueden realizar una gran variedad de diseños, con la facilidad
-de poder probarlos con sus muchos dispositivos ya instalados.
-Desempeña el papel de maestro en la implementación del
-protocolo I2C, por lo cual se le asignan las salidas SDA
-y SCL a dos de sus puertos PMOD, la salida SCL co-
-rresponde al Clock de la NEXYS, el cual funciona a una
-frecuencia de 100 MHz. Por otro lado, se le asignan los
-registros sys c lk i , sys r st i , d i n, cs, addr, rd, wr, d o ut, sda, scl
-a sus interruptures y pulsadores dando la posibilidad de
-generar diversas combinaciones de datos binarios.
-3
-sin tener en cuenta su funcionamiento interno. De una caja
-negra nos interesará su forma de interactuar con el medio
-que le rodea entendiendo qué es lo que hace, pero sin dar
-importancia a cómo lo hace.
-VI.
-IV.
-NFC PN532/C1,
-Shield RFID NFC lector PN532 es una tarjeta para leer
-módulos de RFID/NFC de frecuencias de 13.56Mhz. Puede
-trabajar por protocolo I2C, HSU o SPI. La conexión de I2C se
-realiza mediante dos lineas, una es SDA linea de datos y la otra
-es SCL/CLK linea de reloj. Las dos lineas son bidireccionales
-y de tipo Half Duplex que quiere decir que quiere decir que
-se comunican en una sola dirección a la vez. La velocidad
-de trabajo es de 100Kbits por segundo hasta 3.4Mbit por
-segundo. Las lineas de comunicación SDA y SCL deben tener
-resistencias pull-up de 10Kohms, esto para que en el momento
-de que no exista comunicación entre los dispositivos las lineas
-permanezcan en nivel alto.
-V.
-C AJA N EGRA
-Es un elemento que se estudia desde el punto de vista de
-las entradas que recibe y las salidas o respuestas que produce,
-M AQUINA DE ESTADOS
-Una máquina de estados finita es un modelo usado para
-diseñar circuitos lógicos secuenciales. No puede estar en más
-de un estado por vez. El estado en el que se encuentra se
-denomina estado actual. El cambio de un estado a otro se
-denomina transición, y se dispara con el reloj del circuito Son
-muy útiles en el diseño de protocolos de comunicación.
-En la implementación de nuestro protocolo utilizamos 9 esta-
-dos, IDLE, Start, Address, Read ACK, Write Data, Read Data,
-Read Ack2, Write ACK y StopUNIVERSIDAD NACIONAL DE COLOMBIA. MÓDULO NFC (I2C)
-VII.
-D IAGRAMA DE FLUJO
-VIII.
-J1 S OC
-El J1 es una central de procesamiento dedicada para ser
-implementada en FPGAs. Su funcionamiento se fundamenta
-en una arquitectura de 16 bits, basada en un procesador de
-tipo Von Neumann.Se le designa Soc (sistema en Silicio) a
-la conexión existente entre la CPU y los periféricos que se
-conectan a el.
-IX.
-B IBLIOGRAFIA
-https://hetpro-store.com/TUTORIALES/shield-rfid-nfc-
-lector-pn532-chico/
-https://teslabem.com/nivel-intermedio/fundamentos-del-
-protocolo-i2c-aprende/
-https://www.nxp.com/docs/en/nxp/data-sheets/PN532C1.pdf
-4
-https://sites.google.com/site/logicaprogramable/calculadoras/fpga/nexys-
-4-artix-7-fpga-board
-https://www.monografias.com/docs114/maquinas-
-estado/maquinas-estado.shtml
-https://sites.google.com/site/proyectodigital20152/j1-soc-
-Ferney Beltran
+![5](https://user-images.githubusercontent.com/53351036/61977570-67aee500-afb4-11e9-8ab1-16e8493135fd.jpg)
+
+### DESCRIPCIÓN DE ESTADOS 
+
+* INIL: La vı́a SDA y SCL se mantienen en un nivel de voltaje Alto, por lo que bussy es cero. si inil pasa a un nivel alto, entonces cambio a estado START, sino se mantiene en el mismo estado.  
+* START: la vía SDA cambia de un nivel de voltaje Alto a nivel Bajo, se carga el dato, contador es igual  7 y cambio a estado ADDRESS.
+* ADDRESS: se sincroniza SCL con la señal de reloj y bussy pasa un nivel alto. Mientras contador sea diferente de 0, La vı́a SDA es el bit mas significativo del dato de entrada y se hace un corrimiento a la derecha del dato; cuando sea igual a 0 cambia a estado READ_ACK.
+* READ_ACK:  Después de cada sección de información enviada en un mensaje, es decir, cuando contador sea cero, SDA pasa a alta impedancia. Si SDA esta en alto nivel, cambio a estado STOP, en caso contrario si el bit menos significativos del dato es 0 entonces cambio a estado WRITE_DATA, sino cambio a READ_DATA. contador vuelve a ser 7.
+* WRITE_DATA: Mientras contador sea diferente de 0, La vı́a SDA envía el bit mas significativo del dato en registro y se hace un corrimiento a la derecha para este; cuando contador sea igual a 0 cambia a estado READ_ACK.
+* READ_DATA: Mientras contador sea diferente de 0, La vı́a SDA recibe el bit mas significativo del dato en registro del periferico, cuyo dato corresponde a la salida data_out. cuanto contador sea 0 entonces cambio a estado STOP
+* STOP: La salida SDA cambia a alto nivel y paso a estado INIL.
+
+![3](https://user-images.githubusercontent.com/53351036/61975834-d0479300-afaf-11e9-987f-2acf92d03103.png)
+
+### CAJA NEGRA
+
+Es un elemento que se estudia desde el punto de vista de las entradas que recibe y las salidas o respuestas que produce, sin tener en cuenta su funcionamiento interno. De una caja negra nos interesará su forma de interactuar con el medio que le rodea entendiendo qué es lo que hace, pero sin dar importancia a cómo lo hace.
+**ENTRADAS:**
+* Clk.
+* Rst.
+* Enable.
+* Addr. 
+
+**SALIDAS**
+* Ready.
+* Sda.
+* Scl.
+
+![4](https://user-images.githubusercontent.com/53351036/61977461-23bbe000-afb4-11e9-8f14-8d4c2ddef119.jpg)
+
+### PERIFERICOS
+
+El J1 es una central de procesamiento dedicada para ser implementada en FPGAs. Su funcionamiento se fundamental
+en una arquitectura de 16 bits, permite conectar los diferentes periféricos y manipularlos a través del software.
+![6](https://user-images.githubusercontent.com/53351036/61977904-55817680-afb5-11e9-88ff-b78af6955e7e.jpg)
+
